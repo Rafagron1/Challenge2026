@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: e86f0f14185af774bad2773b267172da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7931783811197831814
+    second: ConjuntoArbustos_SalemsHalloween_0
+  - first:
+      213: 4279794184601541683
+    second: ConjuntoArbustos_SalemsHalloween_1
+  - first:
+      213: -4953911681039012466
+    second: ConjuntoArbustos_SalemsHalloween_2
+  - first:
+      213: -3191258777407463937
+    second: ConjuntoArbustos_SalemsHalloween_3
+  - first:
+      213: -2792042332147367035
+    second: ConjuntoArbustos_SalemsHalloween_4
+  - first:
+      213: -701065937630690292
+    second: ConjuntoArbustos_SalemsHalloween_5
+  - first:
+      213: -8884443954736993121
+    second: ConjuntoArbustos_SalemsHalloween_6
+  - first:
+      213: 3521280070732888530
+    second: ConjuntoArbustos_SalemsHalloween_7
+  - first:
+      213: 2477219973725423016
+    second: ConjuntoArbustos_SalemsHalloween_8
+  - first:
+      213: 7337797313247725394
+    second: ConjuntoArbustos_SalemsHalloween_9
+  - first:
+      213: -4101153323305820760
+    second: ConjuntoArbustos_SalemsHalloween_10
+  - first:
+      213: -8821568859028875001
+    second: ConjuntoArbustos_SalemsHalloween_11
+  - first:
+      213: -353364433727690296
+    second: ConjuntoArbustos_SalemsHalloween_12
+  - first:
+      213: 9080873562328842091
+    second: ConjuntoArbustos_SalemsHalloween_13
+  - first:
+      213: -1660302783995559318
+    second: ConjuntoArbustos_SalemsHalloween_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_0
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 882
+        width: 480
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a04a51a5b531e60800000000000000
+      internalID: 7931783811197831814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_1
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 1055
+        width: 117
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c15f4b222e46b30800000000000000
+      internalID: 4279794184601541683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_2
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 683
+        width: 294
+        height: 382
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8de203b29b204bb0800000000000000
+      internalID: -4953911681039012466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 705
+        width: 50
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffdd74acc0f56b3d0800000000000000
+      internalID: -3191258777407463937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 703
+        width: 460
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583c082ba4ca049d0800000000000000
+      internalID: -2792042332147367035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_5
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 717
+        width: 322
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04856f7e305546f0800000000000000
+      internalID: -701065937630690292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 692
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ce8038b4d14b480800000000000000
+      internalID: -8884443954736993121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_7
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 471
+        width: 235
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d932ba51991ed030800000000000000
+      internalID: 3521280070732888530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 466
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a50864f07ad06220800000000000000
+      internalID: 2477219973725423016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 105
+        width: 90
+        height: 361
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25742f177c715d560800000000000000
+      internalID: 7337797313247725394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_10
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 474
+        height: 505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad91f208c6c517c0800000000000000
+      internalID: -4101153323305820760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_11
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 78
+        width: 278
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7099fe38cdd739580800000000000000
+      internalID: -8821568859028875001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_12
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 116
+        width: 286
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c967637be8981bf0800000000000000
+      internalID: -353364433727690296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_13
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 53
+        width: 154
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fb8d4746eb50e70800000000000000
+      internalID: 9080873562328842091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ConjuntoArbustos_SalemsHalloween_14
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 0
+        width: 481
+        height: 405
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a624a542a6b65f8e0800000000000000
+      internalID: -1660302783995559318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ConjuntoArbustos_SalemsHalloween_0: 7931783811197831814
+      ConjuntoArbustos_SalemsHalloween_1: 4279794184601541683
+      ConjuntoArbustos_SalemsHalloween_10: -4101153323305820760
+      ConjuntoArbustos_SalemsHalloween_11: -8821568859028875001
+      ConjuntoArbustos_SalemsHalloween_12: -353364433727690296
+      ConjuntoArbustos_SalemsHalloween_13: 9080873562328842091
+      ConjuntoArbustos_SalemsHalloween_14: -1660302783995559318
+      ConjuntoArbustos_SalemsHalloween_2: -4953911681039012466
+      ConjuntoArbustos_SalemsHalloween_3: -3191258777407463937
+      ConjuntoArbustos_SalemsHalloween_4: -2792042332147367035
+      ConjuntoArbustos_SalemsHalloween_5: -701065937630690292
+      ConjuntoArbustos_SalemsHalloween_6: -8884443954736993121
+      ConjuntoArbustos_SalemsHalloween_7: 3521280070732888530
+      ConjuntoArbustos_SalemsHalloween_8: 2477219973725423016
+      ConjuntoArbustos_SalemsHalloween_9: 7337797313247725394
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
