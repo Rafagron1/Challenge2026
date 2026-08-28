@@ -1,20 +1,43 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Zumbi : MonoBehaviour
 {
     [Header("Vida")]
-    [SerializeField] private int vida = 60;
+    [SerializeField] private int vidaMaxima = 60;
+
+    private int vida;
+
+    private ObjectPool objectPool;
+    private GameObject prefabOriginal;
+
+    // Guarda os ataques que já causaram dano neste inimigo.
+    private HashSet<GameObject> ataquesQueJaCausaramDano =
+        new HashSet<GameObject>();
+
+    private void OnEnable()
+    {
+        vida = vidaMaxima;
+
+        // Limpa os ataques antigos quando o zumbi volta da Pool.
+        ataquesQueJaCausaramDano.Clear();
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Verifica se o objeto que entrou é o objeto B.
         if (!other.CompareTag("AtaqueJogador"))
             return;
 
-        // Pega o dano do script Globais.
-        int danoRecebido = PlayerHealth.Dano;
+        // Impede que o mesmo ataque cause dano duas vezes.
+        if (ataquesQueJaCausaramDano.Contains(other.gameObject))
+            return;
 
-        // Subtrai o dano da vida.
+        ataquesQueJaCausaramDano.Add(other.gameObject);
+
+        // Pega o dano do jogador.
+        int danoRecebido = PlayerHealth.danoJogador;
+
+        // Subtrai o dano.
         vida -= danoRecebido;
 
         Debug.Log(
@@ -25,18 +48,36 @@ public class Zumbi : MonoBehaviour
             vida
         );
 
-        // Verifica se morreu.
         if (vida <= 0)
         {
             vida = 0;
-            Morrer();
+
+            DevolverParaPool();
         }
     }
 
-    private void Morrer()
+    public void ConfigurarPool(ObjectPool pool, GameObject prefab)
     {
-        Debug.Log(gameObject.name + " morreu!");
+        objectPool = pool;
+        prefabOriginal = prefab;
+    }
 
-        gameObject.SetActive(false);
+    private void DevolverParaPool()
+    {
+        if (objectPool == null || prefabOriginal == null)
+        {
+            Debug.LogWarning(
+                gameObject.name +
+                ": Pool ou prefab não configurado."
+            );
+
+            gameObject.SetActive(false);
+            return;
+        }
+
+        objectPool.DevolverObjeto(
+            prefabOriginal,
+            gameObject
+        );
     }
 }

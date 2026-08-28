@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PauseManager : MonoBehaviour
 {
     [Header("Interface")]
     [SerializeField] private GameObject painelPause;
     [SerializeField] private GameObject levelUpMenu;
+    [SerializeField] private GameObject deathScreen;
 
     private bool jogoPausado = false;
 
@@ -22,7 +24,18 @@ public class PauseManager : MonoBehaviour
             levelUpMenu.SetActive(false);
         }
     }
-
+    private void Update()
+    {
+        if (PlayerHealth.morreu == true)
+        {
+            jogoPausado = true;
+            Time.timeScale = 0f;
+            if (deathScreen != null)
+            {
+               deathScreen.SetActive(true); 
+            }
+        }
+    }
     public void AlternarPause()
     {
         if (jogoPausado)
@@ -71,12 +84,12 @@ public class PauseManager : MonoBehaviour
             levelUpMenu.SetActive(false);
         }
     }
-
+    public void Reiniciar()
+    {
+        SceneManager.LoadScene("SampleScene");
+    }
     public void SairDoJogo()
     {
-        Debug.Log("Saindo do jogo...");
-
-        // Em uma build:
-        Application.Quit();
+        SceneManager.LoadScene("Menu");
     }
 }

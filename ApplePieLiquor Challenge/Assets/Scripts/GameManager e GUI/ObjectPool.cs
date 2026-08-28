@@ -38,6 +38,21 @@ public class ObjectPool : MonoBehaviour
 
                 objeto.transform.SetParent(transform);
 
+                // Configura objetos que usam a Pool.
+                Zumbi zumbi = objeto.GetComponent<Zumbi>();
+
+                if (zumbi != null)
+                {
+                    zumbi.ConfigurarPool(this, item.prefab);
+                }
+
+                AtaqueProjetil ataque = objeto.GetComponent<AtaqueProjetil>();
+
+                if (ataque != null)
+                {
+                    ataque.ConfigurarPool(this, item.prefab);
+                }
+
                 novaPool.Enqueue(objeto);
             }
 

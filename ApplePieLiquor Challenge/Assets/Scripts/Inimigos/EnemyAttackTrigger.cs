@@ -29,6 +29,10 @@ public class EnemyAttackTrigger : MonoBehaviour
 
     private Coroutine rotinaAtaque;
 
+    private void OnEnable()
+    {
+        estado = AttackState.Neutral;
+    }
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
