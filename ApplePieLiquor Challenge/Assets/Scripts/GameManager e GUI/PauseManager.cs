@@ -23,6 +23,10 @@ public class PauseManager : MonoBehaviour
         {
             levelUpMenu.SetActive(false);
         }
+        if (deathScreen != null)
+        {
+            deathScreen.SetActive(false);
+        }
     }
     private void Update()
     {
@@ -87,6 +91,7 @@ public class PauseManager : MonoBehaviour
     public void Reiniciar()
     {
         SceneManager.LoadScene("SampleScene");
+        
     }
     public void SairDoJogo()
     {

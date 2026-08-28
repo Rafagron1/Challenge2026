@@ -7,6 +7,11 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private Text textoUI;
     public static int danoJogador = 20;
     public static bool morreu= false;
+    private void Awake()
+    {
+        vida = 100;
+        morreu = false;
+    }
     private void Update()
     {
         textoUI.text = "Vida: " + vida;
