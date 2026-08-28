@@ -36,9 +36,7 @@ public class CameraMove : MonoBehaviour
         // Mantém a altura/distância Z da câmera
         posicaoAlvo.z = posicaoCamera.z;
 
-        // ==================================================
         // OBJETO PARADO POR 3 SEGUNDOS
-        // ==================================================
 
         if (tempoParado >= tempoParaCentralizar)
         {
@@ -53,9 +51,7 @@ public class CameraMove : MonoBehaviour
             return;
         }
 
-        // ==================================================
-        // DEAD ZONE DE 0.5
-        // ==================================================
+        // DEAD ZONE
 
         Vector3 diferenca = posicaoAlvo - posicaoCamera;
 

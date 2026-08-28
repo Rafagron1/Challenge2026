@@ -21,6 +21,6 @@ public class PlayerLook : MonoBehaviour
         float angulo = Mathf.Atan2(direcao.y, direcao.x) * Mathf.Rad2Deg;
 
         // Rotaciona o objeto no eixo Z
-        transform.rotation = Quaternion.Euler(0f, 0f, angulo);
+        transform.rotation = Quaternion.Euler(0f, 0f, angulo+270);
     }
 }
