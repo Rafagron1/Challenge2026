@@ -9,16 +9,15 @@ public class Zumbi : MonoBehaviour
     private int vida;
 
     private PoolSpawner pool;
-    private GameObject prefabOriginal;
 
     // Guarda os ataques que já causaram dano neste inimigo.
     private HashSet<GameObject> ataquesQueJaCausaramDano =
         new HashSet<GameObject>();
 
+    private Vector3 ultimaPosicao;
     private void OnEnable()
     {
         vida = vidaMaxima;
-
         // Limpa os ataques antigos quando o zumbi volta da Pool.
         ataquesQueJaCausaramDano.Clear();
     }
@@ -40,13 +39,6 @@ public class Zumbi : MonoBehaviour
         // Subtrai o dano.
         vida -= danoRecebido;
 
-        Debug.Log(
-            gameObject.name +
-            " recebeu " +
-            danoRecebido +
-            " de dano. Vida atual: " +
-            vida
-        );
 
         if (vida <= 0)
         {
@@ -69,5 +61,6 @@ public class Zumbi : MonoBehaviour
         }
 
     }
+
 
 }

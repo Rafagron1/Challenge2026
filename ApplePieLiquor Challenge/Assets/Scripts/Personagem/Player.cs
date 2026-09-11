@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class Player : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class Player : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 movimento;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somAndar;
 
     void Start()
     {
@@ -24,5 +27,6 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         rb.MovePosition(rb.position + movimento * velocidade * Time.fixedDeltaTime);
+
     }
 }

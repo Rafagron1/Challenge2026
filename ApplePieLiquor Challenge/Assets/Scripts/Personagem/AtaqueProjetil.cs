@@ -14,7 +14,7 @@ public class AtaqueProjetil : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
     private AtaqueVamp pool;
-    private GameObject prefabOriginal;
+    private AudioSource audioSource;
     private Coroutine rotina;
 
     public void SetPool(AtaqueVamp pool)
@@ -106,7 +106,6 @@ public class AtaqueProjetil : MonoBehaviour
     private IEnumerator DesaparecerEDesativar()
     {
         yield return StartCoroutine(Desaparecer());
-
         DevolverParaPool();
     }
 
@@ -147,5 +146,16 @@ public class AtaqueProjetil : MonoBehaviour
         {
             pool.RetornarParaPool(gameObject);
         }
+    }
+    public void ConfigurarAudioSource(AudioSource source)
+    {
+        audioSource = source;
+    }
+    public void TocarSom(AudioClip som)
+    {
+        if (audioSource == null || som == null)
+            return;
+
+        audioSource.PlayOneShot(som);
     }
 }

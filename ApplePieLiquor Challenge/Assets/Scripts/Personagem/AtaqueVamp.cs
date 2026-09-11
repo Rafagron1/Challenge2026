@@ -15,7 +15,7 @@ public class AtaqueVamp : MonoBehaviour
 
     [Tooltip("Tempo entre detectar o clique e puxar o ataque da pool.")]
     [SerializeField] private float atrasoParaPuxar = 0f;
-
+    [SerializeField] private AudioSource audioSourceExterno;
     private Queue<GameObject> pool = new Queue<GameObject>();
     private bool podeAtacar = true;
 
@@ -133,7 +133,12 @@ public class AtaqueVamp : MonoBehaviour
     private GameObject CriarObjeto()
     {
         GameObject objeto = Instantiate(prefab);
+        AtaqueProjetil enemySound = objeto.GetComponent<AtaqueProjetil>();
 
+        if (enemySound != null)
+        {
+            enemySound.ConfigurarAudioSource(audioSourceExterno);
+        }
         objeto.SetActive(false);
 
         // Passa a referência desta Pool para o objeto

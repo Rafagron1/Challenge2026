@@ -3,48 +3,32 @@ using UnityEngine;
 
 public class EnemyAttackTrigger : MonoBehaviour
 {
-    private enum AttackState
-    {
-        Neutral,
-        Attacking,
-        Cooldown
-    }
-
+    private Animator animator;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somAtaque;
+    [SerializeField] private AudioClip somGolpe;
+    [SerializeField] private AudioClip somMiss;
     [Header("Ataque")]
-    [SerializeField] private float tempoAteDano = 1f;
-    [SerializeField] private float tempoCooldown = 1f;
+    [SerializeField] private float coolDownAtaque = 0.5f;
     [SerializeField] private int dano = 20;
 
-    [Header("Cores")]
-    [SerializeField] private Color corNeutra = Color.white;
-    [SerializeField] private Color corAtaque = Color.yellow;
-    [SerializeField] private Color corGolpe = Color.red;
-
-    private AttackState estado = AttackState.Neutral;
-
     private bool jogadorDentro = false;
+    private bool atacando = false;
     private GameObject jogador;
 
-    private SpriteRenderer spriteRenderer;
 
-    private Coroutine rotinaAtaque;
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     private void OnEnable()
     {
-        estado = AttackState.Neutral;
         jogadorDentro = false;
         jogador = null;
-        rotinaAtaque = null;
-        MudarCor(corNeutra);
-    }
-    private void Awake()
-    {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = corNeutra;
-        }
+        animator.Rebind();
+        animator.Update(0f);
+        animator.Play("ZumbiAndando", 0, 0f);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -54,12 +38,7 @@ public class EnemyAttackTrigger : MonoBehaviour
 
         jogadorDentro = true;
         jogador = other.gameObject;
-
-
-        if (estado == AttackState.Neutral)
-        {
-            IniciarAtaque();
-        }
+            AtaqueIniciado();
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -76,111 +55,57 @@ public class EnemyAttackTrigger : MonoBehaviour
 
     }
 
-    private void IniciarAtaque()
+   
+    private void AtaqueIniciado()
     {
-        if (rotinaAtaque != null)
-            return;
+        if (atacando)
+        {  
+            return; 
+        }
+        atacando = true;
+        animator.Play("ZumbiAtaque");
+        audioSource.PlayOneShot(somAtaque);
 
-        rotinaAtaque = StartCoroutine(RotinaAtaque());
     }
-
-    private IEnumerator RotinaAtaque()
+    public void CausarDano()
     {
-
-        // ESTADO: ATACANDO
-
-
-        estado = AttackState.Attacking;
-
-        // Começa a "animação" do ataque.
-        MudarCor(corAtaque);
-
-        // Espera 1 segundo até o momento do impacto.
-        yield return new WaitForSeconds(tempoAteDano);
-
-
-        // MOMENTO DO GOLPE
-
-
-        MudarCor(corGolpe);
-
-        // Só causa dano se o jogador ainda estiver dentro.
         if (jogadorDentro && jogador != null)
         {
-            CausarDano();
+            PlayerHealth vida = FindFirstObjectByType<PlayerHealth>();
+
+            if (vida != null)
+            {
+                vida.ReceberDano(dano);
+                audioSource.PlayOneShot(somGolpe);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "EnemyAttackTrigger: Não foi encontrado um PlayerHealth na cena."
+                );
+            }
         }
+        else audioSource.PlayOneShot(somMiss);
+    }
+    public void FinalizaAtaque()
+    {
+        StartCoroutine(FinalizarAtaque());
+    }
 
+    private IEnumerator FinalizarAtaque()
+    {
+        animator.Play("ZumbiAndando");
+        yield return new WaitForSeconds(coolDownAtaque);
 
-        // ESTADO: COOLDOWN
-
-        estado = AttackState.Cooldown;
-
-        float tempo = 0f;
-
-        while (tempo < tempoCooldown)
-        {
-            tempo += Time.deltaTime;
-
-            // De vermelho para amarelo progressivamente.
-            float progresso = tempo / tempoCooldown;
-
-            Color novaCor = Color.Lerp(
-                corGolpe,
-                corAtaque,
-                progresso
-            );
-
-            MudarCor(novaCor);
-
-            yield return null;
-        }
-
-        // FIM DO COOLDOWN
-
-        if (jogadorDentro)
-        {
-            // Começa outro ataque.
-            estado = AttackState.Attacking;
-
-            MudarCor(corAtaque);
-
-            // Continua a mesma rotina para o próximo golpe.
-            rotinaAtaque = null;
-
-            IniciarAtaque();
+        atacando = false;
+        if (jogadorDentro && jogador !=null)
+        { 
+            AtaqueIniciado();
         }
         else
         {
-            // Volta ao estado neutro.
-            estado = AttackState.Neutral;
-
-            MudarCor(corNeutra);
-
-            rotinaAtaque = null;
+            animator.Play("ZumbiAndando");
         }
     }
 
-    private void CausarDano()
-    {
-        PlayerHealth vida = FindFirstObjectByType<PlayerHealth>();
-
-        if (vida != null)
-        {
-            vida.ReceberDano(dano);
-        }
-        else
-        {
-            Debug.LogWarning(
-                "EnemyAttackTrigger: Não foi encontrado um PlayerHealth na cena."
-            );
-        }
-    }
-
-    private void MudarCor(Color novaCor)
-    {
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = novaCor;
-        }
-    }
 }

@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somDor;
     [SerializeField] private int vida = 100;
     [SerializeField] private Text textoUI;
     public static int danoJogador = 20;
@@ -20,7 +22,7 @@ public class PlayerHealth : MonoBehaviour
     public void ReceberDano(int dano)
     {
         vida -= dano;
-
+        audioSource.PlayOneShot(somDor);
         if (vida <= 0)
         {
             vida = 0;
