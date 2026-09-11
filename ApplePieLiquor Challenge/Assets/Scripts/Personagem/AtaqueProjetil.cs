@@ -13,10 +13,14 @@ public class AtaqueProjetil : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
-    private ObjectPool objectPool;
+    private AtaqueVamp pool;
     private GameObject prefabOriginal;
     private Coroutine rotina;
 
+    public void SetPool(AtaqueVamp pool)
+    {
+        this.pool = pool;
+    }
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -137,27 +141,11 @@ public class AtaqueProjetil : MonoBehaviour
         cor.a = opacidade;
         spriteRenderer.color = cor;
     }
-
-    private void DevolverParaPool()
+   void DevolverParaPool()
     {
-        if (objectPool == null || prefabOriginal == null)
+        if (pool != null)
         {
-            Debug.LogWarning(
-                "AtaqueProjetil: Pool ou prefab não configurado."
-            );
-
-            gameObject.SetActive(false);
-            return;
+            pool.RetornarParaPool(gameObject);
         }
-
-        objectPool.DevolverObjeto(
-            prefabOriginal,
-            gameObject
-        );
-    }
-    public void ConfigurarPool(ObjectPool pool, GameObject prefab)
-    {
-        objectPool = pool;
-        prefabOriginal = prefab;
     }
 }

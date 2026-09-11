@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,8 +7,8 @@ using UnityEngine.EventSystems;
 public class AtaqueVamp : MonoBehaviour
 {
     [Header("Pool")]
-    [SerializeField] private ObjectPool objectPool;
-    [SerializeField] private GameObject ataquePrefab;
+    [SerializeField] private GameObject prefab;
+    [SerializeField] private int tamanhoInicial = 10;
 
     [Header("Ataque")]
     [SerializeField] private float cooldown = 1.5f;
@@ -15,10 +16,19 @@ public class AtaqueVamp : MonoBehaviour
     [Tooltip("Tempo entre detectar o clique e puxar o ataque da pool.")]
     [SerializeField] private float atrasoParaPuxar = 0f;
 
+    private Queue<GameObject> pool = new Queue<GameObject>();
     private bool podeAtacar = true;
 
     private Camera cameraPrincipal;
 
+    private void Start()
+    {
+        // Cria os objetos inicialmente
+        for (int i = 0; i < tamanhoInicial; i++)
+        {
+            CriarObjeto();
+        }
+    }
     private void OnEnable()
     {
         podeAtacar = true;
@@ -78,20 +88,13 @@ public class AtaqueVamp : MonoBehaviour
 
     private void CriarAtaque()
     {
-        if (objectPool == null)
+        if (pool.Count == 0)
         {
-            Debug.LogWarning("PlayerAttackAnchor: ObjectPool não foi configurado.");
-            return;
-        }
-
-        if (ataquePrefab == null)
-        {
-            Debug.LogWarning("PlayerAttackAnchor: Ataque Prefab não foi configurado.");
-            return;
+            CriarObjeto();
         }
 
         // Pega o objeto da pool.
-        GameObject ataque = objectPool.PegarObjeto(ataquePrefab);
+        GameObject ataque = pool.Dequeue();
 
         if (ataque == null)
             return;
@@ -126,5 +129,28 @@ public class AtaqueVamp : MonoBehaviour
 
         // Ativa o ataque.
         ataque.SetActive(true);
+    }
+    private GameObject CriarObjeto()
+    {
+        GameObject objeto = Instantiate(prefab);
+
+        objeto.SetActive(false);
+
+        // Passa a referência desta Pool para o objeto
+        AtaqueProjetil pooledObject = objeto.GetComponent<AtaqueProjetil>();
+
+        if (pooledObject != null)
+        {
+            pooledObject.SetPool(this);
+        }
+
+        pool.Enqueue(objeto);
+
+        return objeto;
+    }
+    public void RetornarParaPool(GameObject objeto)
+    {
+        objeto.SetActive(false);
+        pool.Enqueue(objeto);
     }
 }

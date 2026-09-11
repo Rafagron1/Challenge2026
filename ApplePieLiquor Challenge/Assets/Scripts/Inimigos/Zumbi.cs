@@ -8,7 +8,7 @@ public class Zumbi : MonoBehaviour
 
     private int vida;
 
-    private ObjectPool objectPool;
+    private PoolSpawner pool;
     private GameObject prefabOriginal;
 
     // Guarda os ataques que já causaram dano neste inimigo.
@@ -56,28 +56,18 @@ public class Zumbi : MonoBehaviour
         }
     }
 
-    public void ConfigurarPool(ObjectPool pool, GameObject prefab)
+    public void SetPool(PoolSpawner pool)
     {
-        objectPool = pool;
-        prefabOriginal = prefab;
+        this.pool = pool;
     }
 
     private void DevolverParaPool()
     {
-        if (objectPool == null || prefabOriginal == null)
+        if (pool != null)
         {
-            Debug.LogWarning(
-                gameObject.name +
-                ": Pool ou prefab não configurado."
-            );
-
-            gameObject.SetActive(false);
-            return;
+            pool.RetornarParaPool(gameObject);
         }
 
-        objectPool.DevolverObjeto(
-            prefabOriginal,
-            gameObject
-        );
     }
+
 }

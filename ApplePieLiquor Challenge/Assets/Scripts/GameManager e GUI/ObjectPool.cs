@@ -3,18 +3,11 @@ using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
 {
-    [System.Serializable]
-    public class PoolItem
-    {
-        public GameObject prefab;
-        public int quantidade = 10;
-    }
 
-    [Header("Objetos da Pool")]
-    [SerializeField] private PoolItem[] objetos;
+        [SerializeField] private GameObject prefab;
+        [SerializeField] public int quantidade = 10;
 
-    private Dictionary<GameObject, Queue<GameObject>> pools =
-        new Dictionary<GameObject, Queue<GameObject>>();
+    private Queue<GameObject> pool = new Queue<GameObject>();
 
     private void Awake()
     {
@@ -44,13 +37,6 @@ public class ObjectPool : MonoBehaviour
                 if (zumbi != null)
                 {
                     zumbi.ConfigurarPool(this, item.prefab);
-                }
-
-                AtaqueProjetil ataque = objeto.GetComponent<AtaqueProjetil>();
-
-                if (ataque != null)
-                {
-                    ataque.ConfigurarPool(this, item.prefab);
                 }
 
                 novaPool.Enqueue(objeto);

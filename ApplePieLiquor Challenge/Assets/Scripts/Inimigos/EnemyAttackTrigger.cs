@@ -32,6 +32,10 @@ public class EnemyAttackTrigger : MonoBehaviour
     private void OnEnable()
     {
         estado = AttackState.Neutral;
+        jogadorDentro = false;
+        jogador = null;
+        rotinaAtaque = null;
+        MudarCor(corNeutra);
     }
     private void Awake()
     {
