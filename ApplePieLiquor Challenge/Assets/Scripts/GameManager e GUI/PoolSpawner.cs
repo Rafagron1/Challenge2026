@@ -34,7 +34,8 @@ public class PoolSpawner : MonoBehaviour
     {
         if (pool.Count == 0)
         {
-            CriarObjeto();
+            print("Pool Acabou!");
+            return;
         }
 
         GameObject objeto = pool.Dequeue();

@@ -7,6 +7,9 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject painelPause;
     [SerializeField] private GameObject levelUpMenu;
     [SerializeField] private GameObject deathScreen;
+    [SerializeField] private AudioSource musica;
+    [SerializeField] private AudioSource uiSound;
+    [SerializeField] private AudioClip somMouse;
 
     private bool jogoPausado = false;
 
@@ -27,6 +30,10 @@ public class PauseManager : MonoBehaviour
         {
             deathScreen.SetActive(false);
         }
+        if (musica != null)
+        {
+            musica.UnPause();
+        }
     }
     private void Update()
     {
@@ -34,6 +41,11 @@ public class PauseManager : MonoBehaviour
         {
             jogoPausado = true;
             Time.timeScale = 0f;
+
+            if (musica != null)
+            {
+                musica.Pause();
+            }
             if (deathScreen != null)
             {
                deathScreen.SetActive(true); 
@@ -56,10 +68,16 @@ public class PauseManager : MonoBehaviour
         jogoPausado = true;
 
         Time.timeScale = 0f;
+
+        if (musica != null)
+        {
+            musica.Pause();
+        }
         if (levelUpMenu != null)
         {
             levelUpMenu.SetActive(true);
         }
+        uiSound.PlayOneShot(somMouse);
     }
     public void PausarJogo()
     {
@@ -67,10 +85,15 @@ public class PauseManager : MonoBehaviour
 
         Time.timeScale = 0f;
 
+        if (musica != null)
+        {
+            musica.Pause();
+        }
         if (painelPause != null)
         {
             painelPause.SetActive(true);
         }
+        uiSound.PlayOneShot(somMouse);
     }
 
     public void VoltarAoJogo()
@@ -79,6 +102,10 @@ public class PauseManager : MonoBehaviour
 
         Time.timeScale = 1f;
 
+        if (musica != null)
+        {
+            musica.UnPause();
+        }
         if (painelPause != null)
         {
             painelPause.SetActive(false);
@@ -87,14 +114,18 @@ public class PauseManager : MonoBehaviour
         {
             levelUpMenu.SetActive(false);
         }
+        uiSound.PlayOneShot(somMouse);
     }
     public void Reiniciar()
     {
+        uiSound.PlayOneShot(somMouse);
         SceneManager.LoadScene("SampleScene");
+
         
     }
     public void SairDoJogo()
     {
+        uiSound.PlayOneShot(somMouse);
         SceneManager.LoadScene("Menu");
     }
 }
