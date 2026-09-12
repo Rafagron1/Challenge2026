@@ -7,12 +7,13 @@ public class EnemyProjectilePool : MonoBehaviour
     [SerializeField] private GameObject prefabProjetil;
     [SerializeField] private int tamanhoInicial = 10;
 
-    [Header("Áudio")]
+    [Header("Áudio dos Projéteis")]
     [SerializeField] private AudioSource audioSource;
 
-    private Queue<GameObject> pool = new Queue<GameObject>();
+    private Queue<GameObject> pool =
+        new Queue<GameObject>();
 
-    private void Start()
+    private void Awake()
     {
         for (int i = 0; i < tamanhoInicial; i++)
         {
@@ -22,10 +23,11 @@ public class EnemyProjectilePool : MonoBehaviour
 
     private GameObject CriarObjeto()
     {
-        GameObject objeto = Instantiate(
-            prefabProjetil,
-            transform
-        );
+        GameObject objeto =
+            Instantiate(
+                prefabProjetil,
+                transform
+            );
 
         EnemyProjectile projetil =
             objeto.GetComponent<EnemyProjectile>();
@@ -33,7 +35,9 @@ public class EnemyProjectilePool : MonoBehaviour
         if (projetil != null)
         {
             projetil.ConfigurarPool(this);
-            projetil.ConfigurarAudioSource(audioSource);
+            projetil.ConfigurarAudioSource(
+                audioSource
+            );
         }
 
         objeto.SetActive(false);
@@ -50,7 +54,8 @@ public class EnemyProjectilePool : MonoBehaviour
             CriarObjeto();
         }
 
-        GameObject projetil = pool.Dequeue();
+        GameObject projetil =
+            pool.Dequeue();
 
         if (projetil == null)
         {
@@ -60,7 +65,9 @@ public class EnemyProjectilePool : MonoBehaviour
         return projetil;
     }
 
-    public void RetornarParaPool(GameObject objeto)
+    public void RetornarParaPool(
+        GameObject objeto
+    )
     {
         if (objeto == null)
             return;

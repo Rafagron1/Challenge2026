@@ -30,6 +30,7 @@ public class EnemyProjectile : MonoBehaviour
 
     private bool atingiuJogador;
 
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -40,12 +41,14 @@ public class EnemyProjectile : MonoBehaviour
         }
     }
 
+
     public void ConfigurarPool(
         EnemyProjectilePool novaPool
     )
     {
         pool = novaPool;
     }
+
 
     public void ConfigurarAudioSource(
         AudioSource novoAudioSource
@@ -54,30 +57,28 @@ public class EnemyProjectile : MonoBehaviour
         audioSource = novoAudioSource;
     }
 
+
     public void ConfigurarDirecao(
         Vector2 novaDirecao
     )
     {
-        direcao = novaDirecao.normalized;
+        direcao =
+            novaDirecao.normalized;
     }
 
-    // ==========================================================
-    // ATIVAÇÃO PELA POOL
-    // ==========================================================
 
     private void OnEnable()
     {
         atingiuJogador = false;
 
-        // Para qualquer rotina anterior
         if (rotinaVida != null)
         {
             StopCoroutine(rotinaVida);
             rotinaVida = null;
         }
 
-        // Para o Rigidbody
-        rb.linearVelocity = Vector2.zero;
+        rb.linearVelocity =
+            Vector2.zero;
 
 
         // ======================================================
@@ -90,7 +91,7 @@ public class EnemyProjectile : MonoBehaviour
             animator.Update(0f);
 
             animator.Play(
-                "Projetil",
+                "BolaDeFogo",
                 0,
                 0f
             );
@@ -111,7 +112,7 @@ public class EnemyProjectile : MonoBehaviour
 
 
         // ======================================================
-        // COMEÇA CONTADOR DE VIDA
+        // TEMPO DE VIDA
         // ======================================================
 
         rotinaVida =
@@ -119,6 +120,7 @@ public class EnemyProjectile : MonoBehaviour
                 ControlarVida()
             );
     }
+
 
     private IEnumerator ControlarVida()
     {
@@ -129,6 +131,7 @@ public class EnemyProjectile : MonoBehaviour
         DesaparecerSozinho();
     }
 
+
     // ==========================================================
     // ANIMATION EVENT
     // ==========================================================
@@ -137,10 +140,11 @@ public class EnemyProjectile : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy)
             return;
-
+        animator.Play("Projetil");
         rb.linearVelocity =
             direcao * velocidade;
     }
+
 
     // ==========================================================
     // COLISÃO
@@ -158,15 +162,9 @@ public class EnemyProjectile : MonoBehaviour
 
         atingiuJogador = true;
 
-
-        // Para o movimento
         rb.linearVelocity =
             Vector2.zero;
 
-
-        // ======================================================
-        // DANO
-        // ======================================================
 
         PlayerHealth vida =
             other.GetComponent<PlayerHealth>();
@@ -177,10 +175,7 @@ public class EnemyProjectile : MonoBehaviour
         }
 
 
-        // ======================================================
-        // SOM DE ACERTO
-        // ======================================================
-
+        // Som de acerto
         if (audioSource != null &&
             somAtingiu != null)
         {
@@ -190,12 +185,12 @@ public class EnemyProjectile : MonoBehaviour
         }
 
 
-        // Retorna imediatamente
         DevolverParaPool();
     }
 
+
     // ==========================================================
-    // TEMPO DE VIDA TERMINOU
+    // DESAPARECE APÓS 4 SEGUNDOS
     // ==========================================================
 
     private void DesaparecerSozinho()
@@ -206,10 +201,6 @@ public class EnemyProjectile : MonoBehaviour
         rb.linearVelocity =
             Vector2.zero;
 
-
-        // ======================================================
-        // SOM DE DESAPARECIMENTO
-        // ======================================================
 
         if (audioSource != null &&
             somDesapareceu != null)
@@ -223,8 +214,9 @@ public class EnemyProjectile : MonoBehaviour
         DevolverParaPool();
     }
 
+
     // ==========================================================
-    // RETORNO PARA POOL
+    // POOL
     // ==========================================================
 
     private void DevolverParaPool()

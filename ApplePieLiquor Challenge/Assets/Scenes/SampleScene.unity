@@ -1912,10 +1912,10 @@ RectTransform:
   - {fileID: 1381163989}
   m_Father: {fileID: 2004396565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.8335418, y: 0.9198519}
-  m_AnchorMax: {x: 0.93464583, y: 1}
-  m_AnchoredPosition: {x: 0, y: -2.7000122}
-  m_SizeDelta: {x: 2, y: 0.58999634}
+  m_AnchorMin: {x: 0.80700004, y: 0.91800004}
+  m_AnchorMax: {x: 0.9135209, y: 1}
+  m_AnchoredPosition: {x: 2.5, y: 1.295105}
+  m_SizeDelta: {x: -9, y: -1.4098797}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &248400868
 MonoBehaviour:
@@ -4640,10 +4640,10 @@ RectTransform:
   - {fileID: 1462092194}
   m_Father: {fileID: 2004396565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.94352084, y: 0.91800004}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 90, y: 90}
+  m_AnchoredPosition: {x: 0, y: 1.6851807}
+  m_SizeDelta: {x: -20, y: 2}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &585775310
 MonoBehaviour:
@@ -6661,7 +6661,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   prefabProjetil: {fileID: 7258970099411684792, guid: dc99a2cf18d45cd49a43c6f39a2053e4, type: 3}
-  tamanhoInicial: 10
+  tamanhoInicial: 30
   audioSource: {fileID: 1847766709}
 --- !u!1 &714259548
 GameObject:
@@ -8161,10 +8161,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2004396565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.017687501, y: 0.90500003}
-  m_AnchorMax: {x: 0.19643751, y: 1}
-  m_AnchoredPosition: {x: 1.505127, y: -2.9203491}
-  m_SizeDelta: {x: -3.0103989, y: 1.0208001}
+  m_AnchorMin: {x: 0.021000002, y: 0.85588896}
+  m_AnchorMax: {x: 0.20425001, y: 0.9694815}
+  m_AnchoredPosition: {x: 0.5, y: -1}
+  m_SizeDelta: {x: -12.010399, y: -18.979202}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &844530844
 MonoBehaviour:
@@ -8610,7 +8610,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: DASH!
+  m_Text: SHIFT
 --- !u!222 &869716837
 CanvasRenderer:
   m_ObjectHideFlags: 0

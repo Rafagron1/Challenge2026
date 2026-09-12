@@ -3,19 +3,20 @@ using UnityEngine;
 
 public class EnemyProjectileAttack : MonoBehaviour
 {
-    [Header("Referências")]
+    [Header("Referências do Inimigo")]
     [SerializeField] private Animator animator;
-    [SerializeField] private EnemyProjectilePool pool;
 
-    [Tooltip("Filho do inimigo de onde o projétil será criado.")]
+    [Tooltip("Filho do inimigo de onde o projétil será disparado.")]
     [SerializeField] private Transform ancoraProjetil;
 
-    [Header("Áudio")]
+    [Header("Áudio do Inimigo")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip somAtaque;
 
     [Header("Ataque")]
     [SerializeField] private float coolDownAtaque = 0.5f;
+
+    private EnemyProjectilePool pool;
 
     private bool jogadorDentro = false;
     private bool atacando = false;
@@ -28,6 +29,25 @@ public class EnemyProjectileAttack : MonoBehaviour
         {
             animator = GetComponent<Animator>();
         }
+
+        // Procura a Pool criada pelo objeto Globais.
+        pool = FindFirstObjectByType<EnemyProjectilePool>();
+
+        if (pool == null)
+        {
+            Debug.LogError(
+                "EnemyProjectileAttack: Não foi encontrada uma EnemyProjectilePool na cena.",
+                gameObject
+            );
+        }
+
+        if (ancoraProjetil == null)
+        {
+            Debug.LogWarning(
+                "EnemyProjectileAttack: A âncora do projétil não foi configurada.",
+                gameObject
+            );
+        }
     }
 
     private void OnEnable()
@@ -36,10 +56,17 @@ public class EnemyProjectileAttack : MonoBehaviour
         jogador = null;
         atacando = false;
 
-        animator.Rebind();
-        animator.Update(0f);
+        if (animator != null)
+        {
+            animator.Rebind();
+            animator.Update(0f);
 
-        animator.Play("InimigoIdle", 0, 0f);
+            animator.Play(
+                "MumiaIdle",
+                0,
+                0f
+            );
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -51,6 +78,7 @@ public class EnemyProjectileAttack : MonoBehaviour
         jogador = other.gameObject;
 
         AtaqueIniciado();
+        print("trigou");
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -72,11 +100,11 @@ public class EnemyProjectileAttack : MonoBehaviour
 
         atacando = true;
 
-        animator.Play(
-            "InimigoAtaque",
-            0,
-            0f
-        );
+        if (animator != null)
+        {
+            animator.Play("MumiaCasting");
+            print("atacando");
+        }
 
         if (audioSource != null && somAtaque != null)
         {
@@ -92,32 +120,43 @@ public class EnemyProjectileAttack : MonoBehaviour
     {
         if (pool == null)
         {
-            Debug.LogWarning(
-                "EnemyProjectileAttack: Pool não configurada.",
-                this
-            );
+            // Tenta encontrar novamente caso a referência tenha sido perdida.
+            pool = FindFirstObjectByType<EnemyProjectilePool>();
 
-            return;
+            if (pool == null)
+            {
+                Debug.LogError(
+                    "EnemyProjectileAttack: EnemyProjectilePool não encontrada.",
+                    gameObject
+                );
+
+                return;
+            }
         }
 
         if (ancoraProjetil == null)
         {
-            Debug.LogWarning(
+            Debug.LogError(
                 "EnemyProjectileAttack: Âncora do projétil não configurada.",
-                this
+                gameObject
             );
 
             return;
         }
 
+        // Pega um projétil da Pool.
+        print("tenta pegar projetil");
         GameObject projetil = pool.PegarProjetil();
 
         if (projetil == null)
+            print("não tem projetil");
             return;
+
+        print("achou projetil");
 
 
         // ======================================================
-        // POSIÇÃO DA ÂNCORA
+        // POSIÇÃO
         // ======================================================
 
         projetil.transform.position =
@@ -125,10 +164,11 @@ public class EnemyProjectileAttack : MonoBehaviour
 
 
         // ======================================================
-        // DIREÇÃO DO INIMIGO
+        // DIREÇÃO
         // ======================================================
 
-        Vector2 direcao = ancoraProjetil.right;
+        Vector2 direcao =
+            ancoraProjetil.right.normalized;
 
 
         // ======================================================
@@ -163,10 +203,11 @@ public class EnemyProjectileAttack : MonoBehaviour
 
 
         // ======================================================
-        // ATIVA
+        // ATIVA O PROJÉTIL
         // ======================================================
 
         projetil.SetActive(true);
+        print("lançou projetil");
     }
 
     // ==========================================================
@@ -180,11 +221,14 @@ public class EnemyProjectileAttack : MonoBehaviour
 
     private IEnumerator FinalizarAtaque()
     {
-        animator.Play(
-            "InimigoIdle",
-            0,
-            0f
-        );
+        if (animator != null)
+        {
+            animator.Play(
+                "MumiaIdle",
+                0,
+                0f
+            );
+        }
 
         yield return new WaitForSeconds(
             coolDownAtaque
@@ -198,11 +242,14 @@ public class EnemyProjectileAttack : MonoBehaviour
         }
         else
         {
-            animator.Play(
-                "InimigoIdle",
-                0,
-                0f
-            );
+            if (animator != null)
+            {
+                animator.Play(
+                    "MumiaIdle",
+                    0,
+                    0f
+                );
+            }
         }
     }
 }

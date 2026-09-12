@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 2261270280762493775}
   - component: {fileID: 8428640929856390105}
   - component: {fileID: 4733784548223818237}
+  - component: {fileID: 586336125422204915}
+  - component: {fileID: -1691255356962905694}
   m_Layer: 0
   m_Name: BolaDeFogo
   m_TagString: Untagged
@@ -28,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 7258970099411684792}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.582, y: 0.313, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -374509124833557252, guid: f59db438cd6fce34ebe42659b8af84b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -131,7 +133,70 @@ MonoBehaviour:
   velocidade: 8
   tempoDeVida: 4
   dano: 20
-  animator: {fileID: 0}
-  somCriado: {fileID: 0}
-  somAtingiu: {fileID: 0}
-  somDesapareceu: {fileID: 0}
+  animator: {fileID: 8428640929856390105}
+  somCriado: {fileID: 8300000, guid: 6eb1a1bf5624da144b380b72df2e1b39, type: 3}
+  somAtingiu: {fileID: 8300000, guid: 9bef9a39d8429b54cbab6ff3e3ee14c6, type: 3}
+  somDesapareceu: {fileID: 8300000, guid: 40f7614e2bb280946ac54125be535ef6, type: 3}
+--- !u!50 &586336125422204915
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7258970099411684792}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!58 &-1691255356962905694
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7258970099411684792}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.08
